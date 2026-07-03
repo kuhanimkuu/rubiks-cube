@@ -1112,7 +1112,7 @@ class RubiksCube():
             if move_counter == 4:
                 self.interval = 180
                 self.resolver.configure(text="Solve")
-                self.rapid.configure(bg="#A0FFFF", relief="raised")
+                self.rapid_btn.configure(bg="#A0FFFF", relief="raised")
                 self.rule = 1
             else:
                 if move_counter == 0:
@@ -1163,7 +1163,7 @@ class RubiksCube():
                 declaration = False
                 if 51 < x_coordinate < 168:
                     declaration = True
-                    self.intstructions.configure(bg="#70C8C8", relief="flat")
+                    self.instructions_btn.configure(bg="#70C8C8", relief="flat")
                     func = self.mini_i
                 elif 217 < x_coordinate < 288:
                     declaration = True
@@ -1171,7 +1171,7 @@ class RubiksCube():
                     func = self.Intro
                 elif 338 < x_coordinate < 459 and self.rule == 1:
                     declaration = True
-                    self.rapid.configure(bg="#70C8C8", relief="flat")
+                    self.rapid_btn.configure(bg="#70C8C8", relief="flat")
                     func = self.rapid
                 if declaration and self.open:
                     self.window.after(144, func)
@@ -1215,7 +1215,7 @@ class RubiksCube():
             self.interval = 180
             self.record = []
             self.resolver.configure(text="Solve")
-            self.rapid.configure(bg="#A0FFFF", relief="raised")
+            self.rapid_btn.configure(bg="#A0FFFF", relief="raised")
             self.activate = False
             self.window.unbind("<Motion>")
             self.window.unbind("<Button-1>")
@@ -1251,7 +1251,7 @@ class RubiksCube():
             self.s_som.place_forget()
             self.p_som.place_forget()
             self.resolver.place_forget()
-            self.rapid.place_forget()
+            self.rapid_btn.place_forget()
             self.texts.configure(text=self.page_1)
             self.button_de_page.configure(text="Next")
             self.beyond.place(height=482, width=482, y=15, x=15)
@@ -1264,8 +1264,8 @@ class RubiksCube():
             self.button_de_page.place(height=31, width=55, y=436, x=408)
             self.button_de_page.lift()
             self.i_som.place(height=37, width=78, y=45, x=215)
-            self.intstructions.place(height=35, width=76, y=46, x=216)
-            self.intstructions.configure(text="Return")
+            self.instructions_btn.place(height=35, width=76, y=46, x=216)
+            self.instructions_btn.configure(text="Return")
             self.window.update()
             self.rule_mini = False
         elif self.open:
@@ -1285,13 +1285,13 @@ class RubiksCube():
             self.i_som.place(height=37, width=116, y=45, x=50)
             self.s_som.place(height=37, width=70, y=45, x=216)
             self.p_som.place(height=37, width=122, y=45, x=336)
-            self.intstructions.place(height=35, width=114, y=46, x=51)
-            self.intstructions.lift()
+            self.instructions_btn.place(height=35, width=114, y=46, x=51)
+            self.instructions_btn.lift()
             self.resolver.place(height=35, width=68, y=46, x=217)
             self.resolver.lift()
-            self.rapid.place(height=35, width=120, y=46, x=337)
-            self.rapid.lift()
-            self.intstructions.configure(text="Instructions")
+            self.rapid_btn.place(height=35, width=120, y=46, x=337)
+            self.rapid_btn.lift()
+            self.instructions_btn.configure(text="Instructions")
             self.create()
             self.window.update()
             self.rule_mini = True
@@ -1309,7 +1309,7 @@ class RubiksCube():
                 func = self.mini_bdp
             elif 559 < y_coordinate < 595 and 217 < x_coordinate < 294:
                 declaration = True
-                self.intstructions.configure(bg="#70C8C8", relief="flat")
+                self.instructions_btn.configure(bg="#70C8C8", relief="flat")
                 func = self.mini_i
             if declaration and self.open:
                 self.window.after(144, func)
@@ -1341,7 +1341,7 @@ class RubiksCube():
 
     # Closes the instruction menu after "Return" is clicked
     def mini_i(self):
-        self.intstructions.configure(bg="#A0FFFF", relief="raised")
+        self.instructions_btn.configure(bg="#A0FFFF", relief="raised")
         if self.open:
             self.window.after(0, self.intstructions)
 
@@ -1356,10 +1356,10 @@ class RubiksCube():
                 self.interval = 180
             self.record = []
             self.resolver.configure(text="Solve")
-            self.rapid.configure(bg="#A0FFFF", relief="raised")
+            self.rapid_btn.configure(bg="#A0FFFF", relief="raised")
         elif self.rule == 1:
             self.resolver.configure(text="Stop")
-            self.rapid.configure(bg="#70C8C8", relief="flat")
+            self.rapid_btn.configure(bg="#70C8C8", relief="flat")
             if self.open:
                 self.window.after(0, self.start)
 
@@ -1509,22 +1509,22 @@ class RubiksCube():
     def primary_button(self):
         color = "#A0FFFF"
         crayon = "#FFFFFF"
-        self.intstructions = tk.Label(self.frame, font = ("Helvetica", font_size), bg=color, relief="raised", bd=3,
+        self.instructions_btn = tk.Label(self.frame, font = ("Helvetica", font_size), bg=color, relief="raised", bd=3,
                                       text="Instructions")
         self.resolver = tk.Label(self.frame, font=("Helvetica", font_size), bg=color, text="Solve", relief="raised", bd=3)
-        self.rapid = tk.Label(self.frame, font=("Helvetica", font_size), text="Quick Solve", bg=color, relief="raised", bd=3)
+        self.rapid_btn = tk.Label(self.frame, font=("Helvetica", font_size), text="Quick Solve", bg=color, relief="raised", bd=3)
         self.i_som = tk.Label(self.frame, bg="#000000")
         self.i_som.place(height=37, width=116, y=45, x=50)
         self.s_som = tk.Label(self.frame, bg="#000000")
         self.s_som.place(height=37, width=70, y=45, x=216)
         self.p_som = tk.Label(self.frame, bg="#000000")
         self.p_som.place(height=37, width=122, y=45, x=336)
-        self.intstructions.place(height=35, width=114, y=46, x=51)
-        self.intstructions.lift()
+        self.instructions_btn.place(height=35, width=114, y=46, x=51)
+        self.instructions_btn.lift()
         self.resolver.place(height=35, width=68, y=46, x=217)
         self.resolver.lift()
-        self.rapid.place(height=35, width=120, y=46, x=337)
-        self.rapid.lift()
+        self.rapid_btn.place(height=35, width=120, y=46, x=337)
+        self.rapid_btn.lift()
         self.beyond = tk.Label(self.case, bg="#000000")
         self.before_limit = tk.Label(self.case, bg="#000000")
         self.button_de_page = tk.Label(self.case, font=("Helvetica", 15), bg="#00FFFF", bd=2, relief="raised")
